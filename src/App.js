@@ -92,6 +92,8 @@ function App() {
         : `lat=${location[0]}&lon=${location[1]}`;
 
     const url = "https://api.openweathermap.org/data/2.5/forecast?";
+
+    console.log("Constructed API URL:", `${url}${how_to_search}&appid=${API_KEY}&units=metric&cnt=5&exclude=hourly,minutely`);
     try {
       let res = await fetch(
         `${url}${how_to_search}&appid=${API_KEY}&units=metric&cnt=5&exclude=hourly,minutely`
@@ -132,7 +134,7 @@ function App() {
 
   useEffect(() => {
     const loadCountries = async () => {
-      const response = await axios.get("https://restcountries.com/v3.1/all");
+      const response = await axios.get("https://restcountries.com/v3.1/name/all");
       let arr = [];
       response.data.forEach((element) => {
         arr.push(element.name.official);
@@ -212,7 +214,7 @@ function App() {
               </label>
             </div>
             <div className="city">
-              <TbMapSearch />
+              <TbMapSearch /> {city}
             </div>
           </div>
 
@@ -222,7 +224,7 @@ function App() {
                 marginRight: currentLanguage === "es" || "fr" ? "10px" : "0px",
                 color: `${isDark ? "#fff" : "#333"}`,
               }}
-            >
+            > The only weather app you need !
             </h2>
 
             <hr
@@ -245,7 +247,7 @@ function App() {
               <button className="s-icon">
                 <TbSearch
                   onClick={() => {
-                    navigator.geolocation.getCurrentPositon(myIP);
+                    navigator.geolocation.getCurrentPosition(myIP);
                   }}
                 />
               </button>
@@ -254,6 +256,7 @@ function App() {
         </div>
         <div className="info-container">
           <div className="info-inner-container">
+          
             <div className="toggle-container">
               <input
                 type="checkbox"
@@ -297,6 +300,7 @@ function App() {
                 </div>
               ) : (
                 <>
+                <h1 className="centerTextOnMobile">Today</h1>
                   <DetailsCard
                     weather_icon={weatherIcon}
                     data={weatherData}
@@ -304,7 +308,7 @@ function App() {
                     isFahrenheitMode={isFahrenheitMode}
                     degreeSymbol={degreeSymbol}
                   />
-                  <h1 className="title centerTextOnMobile">
+                  <h1 className="title centerTextOnMobile">More on {city}
                   </h1>
                   <ul className="summary">
                     {weatherData.list.map((days, index) => (
